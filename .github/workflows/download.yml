@@ -1,0 +1,19 @@
+name: Download GoLand
+on: workflow_dispatch
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download GoLand for macOS ARM
+        run: |
+          curl -L --retry 3 -o goland.dmg \
+            "https://download.jetbrains.com/go/goland-2026.1.1-aarch64.dmg"
+          ls -lh goland.dmg
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: goland-dmg
+          path: goland.dmg
+          retention-days: 1
